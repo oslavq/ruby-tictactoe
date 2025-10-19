@@ -11,9 +11,6 @@ class Grid
   end
 
   def line(type, number)
-    line = Line.new type, number
-    line.grid = self
-
-    line
+    Line.new type, number, self
   end
 end
