@@ -19,4 +19,8 @@ class Line
     when :diagonal then DIAGONAL[@n]
     end
   end
+
+  def values
+    indexes.map { |i| @grid.state[i] }
+  end
 end
