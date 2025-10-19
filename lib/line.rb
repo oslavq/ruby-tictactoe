@@ -1,4 +1,7 @@
+require_relative 'checker'
+
 class Line
+  include Checker
   attr_reader :type, :n
   attr_accessor :grid
   def initialize(type, number, grid)
