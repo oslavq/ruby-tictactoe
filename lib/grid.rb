@@ -33,6 +33,10 @@ class Grid
     l
   end
 
+  def win?(i)
+    lines(i).map { |l| l.check? }.any?
+  end
+
   def render
     3.times do |i|
       row = line(:row, i).values
