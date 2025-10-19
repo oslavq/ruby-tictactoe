@@ -1,3 +1,5 @@
+require_relative 'line'
+
 class Grid
   attr_reader :state
   def initialize
@@ -6,5 +8,12 @@ class Grid
 
   def cast (symbol, position)
     @state[position] = symbol
+  end
+
+  def line(type, number)
+    line = Line.new type, number
+    line.grid = self
+
+    line
   end
 end
