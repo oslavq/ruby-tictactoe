@@ -1,6 +1,7 @@
 require_relative 'line'
 
 class Grid
+  SYMBOLS = ['.', 'X', 'O']
   attr_reader :state
   def initialize
     @state = Array.new(9, 0)
@@ -30,5 +31,14 @@ class Grid
     end
 
     l
+  end
+
+  def render
+    3.times do |i|
+      row = line(:row, i).values
+      row.map! { |s| SYMBOLS[s] }
+      row.each { |s| print "#{s}\t" }
+      print "\n"
+    end
   end
 end
