@@ -9,4 +9,8 @@ module Checker
       false
     end
   end
+  
+  def win?(i)
+    grid.lines(i).map { |l| l.check? }.any?
+  end
 end
