@@ -1,0 +1,1 @@
+Classic tic-tac-toe game you all know written in Ruby. A project made for [this](https://www.theodinproject.com/lessons/ruby-tic-tac-toe) lesson
