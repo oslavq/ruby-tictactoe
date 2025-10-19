@@ -13,4 +13,22 @@ class Grid
   def line(type, number)
     Line.new type, number, self
   end
+
+  # all lines on which i is on
+  def lines(i)
+    l = Array.new
+
+    l.push line(:row, i/3)
+    l.push line(:column, i%3)
+
+    if i == 4
+      l.push line(:diagonal, 0), line(:diagonal, 1)
+    elsif i % 4 == 0
+      l.push line(:diagonal, 0)
+    elsif i % 2 == 0
+      l.push line(:diagonal, 1)
+    end
+
+    l
+  end
 end
