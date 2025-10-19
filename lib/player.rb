@@ -7,4 +7,9 @@ class Player
     @name = name
     @symbol = @@players
   end
+
+  def self.land
+    puts "Player num. #{@@players}, welcome to the game, what is your name?"
+    new gets.chomp
+  end
 end
