@@ -45,4 +45,8 @@ class Grid
       print "\n"
     end
   end
+
+  def empty_spot?(idx)
+    @state[idx] == 0
+  end
 end

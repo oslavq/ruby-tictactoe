@@ -3,7 +3,7 @@ require_relative 'lib/grid'
 grid = Grid.new
 players = Array.new(2) { |_| Player.land }
 
-def get_user_input(player)
+def get_user_input(player, grid)
   puts "It's #{player.name}'s turn. Where do they wish to cast their symbol?"
   loop do
     input = gets&.chomp
@@ -25,6 +25,11 @@ def get_user_input(player)
       next
     end
 
+    if !grid.empty_spot? num
+      puts "this spot is already taken"
+      next
+    end
+
     return num
   end
 end
@@ -32,7 +37,7 @@ end
 9.times do |i|
   grid.render
   turn = players[i % 2]
-  input = get_user_input turn
+  input = get_user_input turn, grid
   grid.cast turn.symbol, input
 
   if grid.win? input
